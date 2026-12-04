@@ -91,6 +91,14 @@ class Tree {
         this.root = this.root.right;
       } else if (this.root.left && !this.root.right) {
         this.root = this.root.left;
+      } else {
+        let current = this.root;
+        while (current.right) {
+          current = current.right;
+        }
+        current.right = current.left ? current.left : current.right;
+        current.left = this.root.left;
+        this.root = current;
       }
       return;
     }
@@ -102,6 +110,15 @@ class Tree {
         node = node.right;
       } else if (node.left && !node.right) {
         node = node.left;
+      } else {
+        let current = node;
+        while (current.right) {
+          current = node.right;
+        }
+        current.right = current.left ? current.left : current.right;
+        current.left = node.left;
+
+        node = current;
       }
     } else if (value < node.data) {
       node.left = this.deleteItem(value, node.left);
@@ -276,5 +293,42 @@ class Node {
     this.right = null;
   }
 }
+
+const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+tree.prettyPrint();
+tree.deleteItem(6);
+console.log("===================");
+tree.prettyPrint();
+console.log("===================");
+tree.deleteItem(2);
+tree.prettyPrint();
+console.log("===================");
+tree.deleteItem(4);
+tree.prettyPrint();
+console.log("===================");
+tree.deleteItem(7);
+tree.prettyPrint();
+console.log("===================");
+tree.deleteItem(4);
+tree.prettyPrint();
+console.log("===================");
+tree.deleteItem(12);
+tree.prettyPrint();
+console.log("===================");
+tree.deleteItem(7);
+tree.prettyPrint();
+console.log("===================");
+tree.deleteItem(15);
+tree.prettyPrint();
+console.log("===================");
+tree.deleteItem(8);
+tree.prettyPrint();
+console.log("===================");
+tree.deleteItem(13);
+tree.prettyPrint();
+console.log("===================");
+tree.deleteItem(11);
+tree.prettyPrint();
+console.log("===================");
 
 export { Tree };

@@ -177,6 +177,34 @@ describe("Positive cases", () => {
         expect(tree.root.right.data).toBe(5);
       });
     });
+    describe("Two-child Node Delete", () => {
+      test("Delete all nodes with two children", () => {
+        const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+        expect(tree.root.data).toBe(4);
+        expect(tree.root.right.data).toBe(6);
+        expect(tree.root.left.data).toBe(2);
+        tree.deleteItem(6);
+        expect(tree.root.data).toBe(4);
+        expect(tree.root.right.data).toBe(7);
+        expect(tree.root.right.right).toBeNull();
+        expect(tree.root.right.left.data).toBe(5);
+        tree.deleteItem(2);
+        expect(tree.root.data).toBe(4);
+        expect(tree.root.left.data).toBe(3);
+        expect(tree.root.left.right).toBeNull();
+        expect(tree.root.left.left.data).toBe(1);
+        tree.deleteItem(4);
+        expect(tree.root.data).toBe(7);
+        expect(tree.root.right.data).toBe(5);
+        expect(tree.root.left.data).toBe(3);
+        expect(tree.root.left.left.data).toBe(1);
+        tree.deleteItem(7);
+        expect(tree.root.data).toBe(5);
+        expect(tree.root.right).toBeNull();
+        expect(tree.root.left.data).toBe(3);
+        expect(tree.root.left.left.data).toBe(1);
+      });
+    });
   });
 
   describe("Tree traversal", () => {
