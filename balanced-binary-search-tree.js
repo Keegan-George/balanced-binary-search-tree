@@ -58,10 +58,11 @@ class Tree {
   insert(value) {
     let current = this.root;
 
+    if (current.data === value) {
+      return;
+    }
+
     while (current) {
-      if (current.data === value) {
-        return;
-      }
       if (value < current.data) {
         if (!current.left) {
           current.left = new Node(value);
@@ -293,42 +294,5 @@ class Node {
     this.right = null;
   }
 }
-
-const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
-tree.prettyPrint();
-tree.deleteItem(6);
-console.log("===================");
-tree.prettyPrint();
-console.log("===================");
-tree.deleteItem(2);
-tree.prettyPrint();
-console.log("===================");
-tree.deleteItem(4);
-tree.prettyPrint();
-console.log("===================");
-tree.deleteItem(7);
-tree.prettyPrint();
-console.log("===================");
-tree.deleteItem(4);
-tree.prettyPrint();
-console.log("===================");
-tree.deleteItem(12);
-tree.prettyPrint();
-console.log("===================");
-tree.deleteItem(7);
-tree.prettyPrint();
-console.log("===================");
-tree.deleteItem(15);
-tree.prettyPrint();
-console.log("===================");
-tree.deleteItem(8);
-tree.prettyPrint();
-console.log("===================");
-tree.deleteItem(13);
-tree.prettyPrint();
-console.log("===================");
-tree.deleteItem(11);
-tree.prettyPrint();
-console.log("===================");
 
 export { Tree };

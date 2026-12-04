@@ -89,6 +89,16 @@ describe("Positive cases", () => {
       expect(tree.height(13)).toBe(1);
       expect(tree.isBalanced()).toBe(true);
     });
+    test("Cannot insert the same value into node", () => {
+      const tree = new Tree([1]);
+      expect(tree.root.data).toBe(1);
+      expect(tree.root.left).toBeNull();
+      expect(tree.root.right).toBeNull();
+      tree.insert(1);
+      expect(tree.root.data).toBe(1);
+      expect(tree.root.left).toBeNull();
+      expect(tree.root.right).toBeNull();
+    });
   });
 
   describe("Tree Deletion", () => {
