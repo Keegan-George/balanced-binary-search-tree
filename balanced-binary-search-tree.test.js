@@ -1,5 +1,6 @@
 import { Tree } from "./balanced-binary-search-tree";
 import { test, expect, describe, beforeEach } from "@jest/globals";
+import { randomIntsArray } from "./helper-function";
 
 let tree;
 
@@ -101,7 +102,7 @@ describe("Positive cases", () => {
     });
   });
 
-  describe("Tree Deletion", () => {
+  describe("Tree deletion", () => {
     describe("Leaf Node Deletion", () => {
       test("Can delete leaf root node", () => {
         const tree = new Tree([2]);
@@ -247,6 +248,64 @@ describe("Positive cases", () => {
       tree.postOrderForEach(tree.root, (n) => postOrderArray.push(n));
       expect(postOrderArray).toEqual([1, 5, 3, 9, 13, 11, 7]);
     });
+  });
+
+  test("Putting it all together scenario", () => {
+    const randomInts = randomIntsArray(15, 0, 99);
+    const tree = new Tree(randomInts);
+    expect(tree.isBalanced()).toBe(true);
+
+    const levelOrderArray = [];
+    tree.levelOrderForEach((n) => levelOrderArray.push(n));
+    expect(levelOrderArray).toEqual(expect.arrayContaining(randomInts));
+
+    const inOrderArray = [];
+    tree.inOrderForEach(tree.root, (n) => inOrderArray.push(n));
+    expect(inOrderArray).toEqual(expect.arrayContaining(randomInts));
+
+    const preOrderArray = [];
+    tree.preOrderForEach(tree.root, (n) => preOrderArray.push(n));
+    expect(preOrderArray).toEqual(expect.arrayContaining(randomInts));
+
+    const postOrderArray = [];
+    tree.postOrderForEach(tree.root, (n) => postOrderArray.push(n));
+    expect(postOrderArray).toEqual(expect.arrayContaining(randomInts));
+
+    tree.insert(110);
+    tree.insert(115);
+    tree.insert(120);
+
+    expect(tree.isBalanced()).toBe(false);
+
+    tree.rebalance();
+
+    expect(tree.isBalanced()).toBe(true);
+
+    tree.levelOrderForEach((n) => console.log(n));
+
+    const levelOrderArray2 = [];
+    tree.levelOrderForEach((n) => levelOrderArray2.push(n));
+    expect(levelOrderArray2).toEqual(
+      expect.arrayContaining(randomInts.concat([110, 115, 120])),
+    );
+
+    const inOrderArray2 = [];
+    tree.inOrderForEach(tree.root, (n) => inOrderArray2.push(n));
+    expect(inOrderArray2).toEqual(
+      expect.arrayContaining(randomInts.concat([110, 115, 120])),
+    );
+
+    const preOrderArray2 = [];
+    tree.preOrderForEach(tree.root, (n) => preOrderArray2.push(n));
+    expect(preOrderArray2).toEqual(
+      expect.arrayContaining(randomInts.concat([110, 115, 120])),
+    );
+
+    const postOrderArray2 = [];
+    tree.postOrderForEach(tree.root, (n) => postOrderArray2.push(n));
+    expect(postOrderArray2).toEqual(
+      expect.arrayContaining(randomInts.concat([110, 115, 120])),
+    );
   });
 });
 
