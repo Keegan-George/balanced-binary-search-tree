@@ -85,18 +85,15 @@ describe("height and depth", () => {
   });
 
   test("leaf node has height 0", () => {
-    const tree = new Tree([1, 2, 3]);
     expect(tree.height(1)).toBe(0);
     expect(tree.height(3)).toBe(0);
   });
 
   test("root height equals longest path to a leaf", () => {
-    const tree = new Tree([1, 2, 3]);
     expect(tree.height(2)).toBe(1);
   });
 
   test("height returns undefined for missing node", () => {
-    const tree = new Tree([1, 2, 3]);
     expect(tree.height(99)).toBeUndefined();
   });
 });
