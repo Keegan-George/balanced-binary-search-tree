@@ -12,15 +12,14 @@ let tree;
 
 const NODE_DATA = [2, 1, 3, 5, 2, 4, 7, 1, 6];
 
-describe("Positive cases", () => {
+describe("validate initial tree, includes, and insert", () => {
   beforeEach(() => {
     tree = new Tree(NODE_DATA);
   });
 
-  test("verify initial tree", () => {
+  test("validate initial tree", () => {
     const clean = [...new Set(NODE_DATA.toSorted())];
     const mid = clean[Math.floor(clean.length / 2)];
-
     expect(tree.root.data).toBe(mid);
     expect(tree.isBalanced()).toBe(true);
     expect(inorderValues(tree)).toEqual(clean);
@@ -62,133 +61,129 @@ describe("Positive cases", () => {
       tree.insert(1);
       tree.insert(1);
       tree.insert(1);
-
       expect(inorderValues(tree)).toEqual([...new Set(NODE_DATA.toSorted())]);
     });
   });
+});
 
-  describe("height", () => {
-    test("leaf node has height 0", () => {
-      const tree = new Tree([1, 2, 3]);
-      expect(tree.height(1)).toBe(0);
-      expect(tree.height(3)).toBe(0);
-    });
-
-    test("root height equals longest path to a leaf", () => {
-      const tree = new Tree([1, 2, 3]);
-      expect(tree.height(2)).toBe(1);
-    });
-
-    test("returns undefined for missing node", () => {
-      const tree = new Tree([1, 2, 3]);
-      expect(tree.height(99)).toBeUndefined();
-    });
+describe("height and depth", () => {
+  beforeEach(() => {
+    tree = new Tree([1, 2, 3]);
   });
 
-  describe("depth", () => {
-    test("root depth is 0", () => {
-      const tree = new Tree([1, 2, 3]);
-      expect(tree.depth(2)).toBe(0);
-    });
-
-    test("child depth is 1", () => {
-      const tree = new Tree([1, 2, 3]);
-      expect(tree.depth(1)).toBe(1);
-      expect(tree.depth(3)).toBe(1);
-    });
-
-    test("returns undefined for missing node", () => {
-      const tree = new Tree([1, 2, 3]);
-      expect(tree.depth(99)).toBeUndefined();
-    });
+  test("root depth is 0", () => {
+    expect(tree.depth(2)).toBe(0);
   });
 
-  describe("delete", () => {
-    test("delete all nodes starting from leaves", () => {
-      const tree = new Tree([1, 2, 3]);
-
-      tree.deleteItem(3);
-
-      expect(inorderValues(tree)).toEqual([1, 2]);
-
-      tree.deleteItem(2);
-
-      expect(inorderValues(tree)).toEqual([1]);
-
-      tree.deleteItem(1);
-      expect(tree.root).toBeNull();
-    });
-
-    test("delete all nodes starting from node with one child", () => {
-      const tree = new Tree([1, 2]);
-      tree.deleteItem(1);
-
-      expect(inorderValues(tree)).toEqual([2]);
-
-      tree.deleteItem(2);
-      expect(tree.root).toBeNull();
-    });
-
-    // test("delete root with two children", () => {
-    //   const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
-    //   tree.deleteItem(4);
-
-    //   let values = [];
-    //   tree.inOrderForEach(tree.root, (n) => values.push(n));
-    //   expect(values).toEqual([1, 2, 3, 5, 6, 7]);
-    // });
-
-    test("delete missing value does nothing", () => {
-      const tree = new Tree([1, 2, 3]);
-      tree.deleteItem(100);
-      expect(inorderValues(tree)).toEqual([1, 2, 3]);
-    });
+  test("child depth is 1", () => {
+    expect(tree.depth(1)).toBe(1);
+    expect(tree.depth(3)).toBe(1);
   });
 
-  describe("rebalance", () => {
-    test("rebalance left-heavy tree", () => {
-      const tree = new Tree([3]);
-      tree.insert(2);
-      tree.insert(1);
-      expect(tree.isBalanced()).toBe(false);
+  test("depth returns undefined for missing node", () => {
+    expect(tree.depth(99)).toBeUndefined();
+  });
 
-      tree.rebalance();
-      expect(tree.isBalanced()).toBe(true);
-      expect(inorderValues(tree)).toEqual([1, 2, 3]);
-    });
+  test("leaf node has height 0", () => {
+    const tree = new Tree([1, 2, 3]);
+    expect(tree.height(1)).toBe(0);
+    expect(tree.height(3)).toBe(0);
+  });
 
-    test("rebalance right-heavy tree", () => {
-      const tree = new Tree([1]);
-      tree.insert(2);
-      tree.insert(3);
-      expect(tree.isBalanced()).toBe(false);
+  test("root height equals longest path to a leaf", () => {
+    const tree = new Tree([1, 2, 3]);
+    expect(tree.height(2)).toBe(1);
+  });
 
-      tree.rebalance();
-      expect(tree.isBalanced()).toBe(true);
-      expect(inorderValues(tree)).toEqual([1, 2, 3]);
-    });
+  test("height returns undefined for missing node", () => {
+    const tree = new Tree([1, 2, 3]);
+    expect(tree.height(99)).toBeUndefined();
+  });
+});
 
-    test("rebalance uneven tree", () => {
-      const tree = new Tree([6]);
-      tree.insert(4);
-      tree.insert(7);
-      tree.insert(3);
-      tree.insert(5);
-      tree.insert(1);
-      tree.insert(2);
-      expect(tree.isBalanced()).toBe(false);
+describe("delete", () => {
+  test("delete all nodes starting from leaves", () => {
+    const tree = new Tree([1, 2, 3]);
 
-      tree.rebalance();
-      expect(tree.isBalanced()).toBe(true);
-      expect(inorderValues(tree)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    });
+    tree.deleteItem(3);
+    expect(inorderValues(tree)).toEqual([1, 2]);
 
-    test("rebalance balanced tree has no effect", () => {
-      const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
-      expect(tree.isBalanced()).toBe(true);
-      tree.rebalance();
-      expect(inorderValues(tree)).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    });
+    tree.deleteItem(2);
+    expect(inorderValues(tree)).toEqual([1]);
+
+    tree.deleteItem(1);
+    expect(tree.root).toBeNull();
+  });
+
+  test("delete all nodes starting from node with one child", () => {
+    const tree = new Tree([1, 2]);
+
+    tree.deleteItem(1);
+    expect(inorderValues(tree)).toEqual([2]);
+
+    tree.deleteItem(2);
+    expect(tree.root).toBeNull();
+  });
+
+  // test("delete root with two children", () => {
+  //   const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+  //   tree.deleteItem(4);
+
+  //   let values = [];
+  //   tree.inOrderForEach(tree.root, (n) => values.push(n));
+  //   expect(values).toEqual([1, 2, 3, 5, 6, 7]);
+  // });
+
+  test("delete missing value does nothing", () => {
+    const tree = new Tree([1, 2, 3]);
+    tree.deleteItem(100);
+    expect(inorderValues(tree)).toEqual([1, 2, 3]);
+  });
+});
+
+describe("rebalance", () => {
+  test("rebalance left-heavy tree", () => {
+    const tree = new Tree([3]);
+    tree.insert(2);
+    tree.insert(1);
+    expect(tree.isBalanced()).toBe(false);
+
+    tree.rebalance();
+    expect(tree.isBalanced()).toBe(true);
+    expect(inorderValues(tree)).toEqual([1, 2, 3]);
+  });
+
+  test("rebalance right-heavy tree", () => {
+    const tree = new Tree([1]);
+    tree.insert(2);
+    tree.insert(3);
+    expect(tree.isBalanced()).toBe(false);
+
+    tree.rebalance();
+    expect(tree.isBalanced()).toBe(true);
+    expect(inorderValues(tree)).toEqual([1, 2, 3]);
+  });
+
+  test("rebalance uneven tree", () => {
+    const tree = new Tree([6]);
+    tree.insert(4);
+    tree.insert(7);
+    tree.insert(3);
+    tree.insert(5);
+    tree.insert(1);
+    tree.insert(2);
+    expect(tree.isBalanced()).toBe(false);
+
+    tree.rebalance();
+    expect(tree.isBalanced()).toBe(true);
+    expect(inorderValues(tree)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  test("rebalance balanced tree has no effect", () => {
+    const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+    expect(tree.isBalanced()).toBe(true);
+    tree.rebalance();
+    expect(inorderValues(tree)).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 });
 
