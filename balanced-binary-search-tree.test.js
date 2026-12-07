@@ -127,13 +127,16 @@ describe("delete", () => {
     expect(tree.root).toBeNull();
   });
 
-  test("delete root with two children", () => {
+  test("delete root node with two children", () => {
     const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
     tree.deleteItem(4);
-
-    let values = [];
-    tree.inOrderForEach(tree.root, (n) => values.push(n));
     expect(inorderValues(tree)).toEqual([1, 2, 3, 5, 6, 7]);
+  });
+
+  test("delete internal node with two children", () => {
+    const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+    tree.deleteItem(2);
+    expect(inorderValues(tree)).toEqual([1, 3, 4, 5, 6, 7]);
   });
 
   test("delete missing value does nothing", () => {
