@@ -125,14 +125,14 @@ describe("delete", () => {
     expect(tree.root).toBeNull();
   });
 
-  // test("delete root with two children", () => {
-  //   const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
-  //   tree.deleteItem(4);
+  test("delete root with two children", () => {
+    const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+    tree.deleteItem(4);
 
-  //   let values = [];
-  //   tree.inOrderForEach(tree.root, (n) => values.push(n));
-  //   expect(values).toEqual([1, 2, 3, 5, 6, 7]);
-  // });
+    let values = [];
+    tree.inOrderForEach(tree.root, (n) => values.push(n));
+    expect(values).toEqual([1, 2, 3, 5, 6, 7]);
+  });
 
   test("delete missing value does nothing", () => {
     const tree = new Tree([1, 2, 3]);
