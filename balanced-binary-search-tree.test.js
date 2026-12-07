@@ -137,7 +137,7 @@ describe("Positive cases", () => {
     });
 
     test("delete root with two children", () => {
-      const tree = new Tree([1, 2, 3, 5, 6, 7]);
+      const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
       tree.deleteItem(4);
 
       let values = [];
