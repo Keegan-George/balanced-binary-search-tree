@@ -177,8 +177,10 @@ describe("Positive cases", () => {
       tree.insert(1);
       tree.insert(2);
       expect(tree.isBalanced()).toBe(false);
+
       tree.rebalance();
       expect(tree.isBalanced()).toBe(true);
+      expect(inorderValues(tree)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     });
 
     test("rebalance balanced tree has no effect", () => {
@@ -188,39 +190,43 @@ describe("Positive cases", () => {
       expect(inorderValues(tree)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     });
   });
+});
 
-  describe("Tree traversal", () => {
-    const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+describe("tree traversal", () => {
+  let tree;
 
-    test("Create array of node values in level order (non-recursively)", () => {
-      const levelOrderArray = [];
-      tree.levelOrderForEach((n) => levelOrderArray.push(n));
-      expect(levelOrderArray).toEqual([4, 2, 6, 1, 3, 5, 7]);
-    });
+  beforeEach(() => {
+    tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+  });
 
-    test("Create array of node values in level order", () => {
-      const levelOrderRecArray = [];
-      tree.levelOrderForEachRec(tree.root, (n) => levelOrderRecArray.push(n));
-      expect(levelOrderRecArray).toEqual([4, 2, 6, 1, 3, 5, 7]);
-    });
+  test("create array of node values in level order (non-recursively)", () => {
+    const levelOrderArray = [];
+    tree.levelOrderForEach((n) => levelOrderArray.push(n));
+    expect(levelOrderArray).toEqual([4, 2, 6, 1, 3, 5, 7]);
+  });
 
-    test("Create array of node values in order", () => {
-      const inOrderArray = [];
-      tree.inOrderForEach(tree.root, (n) => inOrderArray.push(n));
-      expect(inOrderArray).toEqual([1, 2, 3, 4, 5, 6, 7]);
-    });
+  test("create array of node values in level order", () => {
+    const levelOrderRecArray = [];
+    tree.levelOrderForEachRec(tree.root, (n) => levelOrderRecArray.push(n));
+    expect(levelOrderRecArray).toEqual([4, 2, 6, 1, 3, 5, 7]);
+  });
 
-    test("Create array of node values in pre-order", () => {
-      const preOrderArray = [];
-      tree.preOrderForEach(tree.root, (n) => preOrderArray.push(n));
-      expect(preOrderArray).toEqual([4, 2, 1, 3, 6, 5, 7]);
-    });
+  test("create array of node values in order", () => {
+    const inOrderArray = [];
+    tree.inOrderForEach(tree.root, (n) => inOrderArray.push(n));
+    expect(inOrderArray).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  });
 
-    test("Create array of node values in post-order", () => {
-      const postOrderArray = [];
-      tree.postOrderForEach(tree.root, (n) => postOrderArray.push(n));
-      expect(postOrderArray).toEqual([1, 3, 2, 5, 7, 6, 4]);
-    });
+  test("create array of node values in pre-order", () => {
+    const preOrderArray = [];
+    tree.preOrderForEach(tree.root, (n) => preOrderArray.push(n));
+    expect(preOrderArray).toEqual([4, 2, 1, 3, 6, 5, 7]);
+  });
+
+  test("create array of node values in post-order", () => {
+    const postOrderArray = [];
+    tree.postOrderForEach(tree.root, (n) => postOrderArray.push(n));
+    expect(postOrderArray).toEqual([1, 3, 2, 5, 7, 6, 4]);
   });
 });
 
