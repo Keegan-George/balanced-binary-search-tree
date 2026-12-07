@@ -12,7 +12,7 @@ let tree;
 
 const NODE_DATA = [2, 1, 3, 5, 2, 4, 7, 1, 6];
 
-describe("validate initial tree, includes, and insert", () => {
+describe("constructor", () => {
   beforeEach(() => {
     tree = new Tree(NODE_DATA);
   });
@@ -24,45 +24,50 @@ describe("validate initial tree, includes, and insert", () => {
     expect(tree.isBalanced()).toBe(true);
     expect(inorderValues(tree)).toEqual(clean);
   });
+});
 
-  describe("includes", () => {
-    test.each(NODE_DATA)("all values in tree: includes(%i) => true", (n) => {
-      expect(tree.includes(n)).toBe(true);
-    });
+describe("includes", () => {
+  beforeEach(() => {
+    tree = new Tree(NODE_DATA);
+  });
 
-    test.each([-1, 0, 100])(
-      "values not in tree: includes(%i) => false",
-      (n) => {
-        expect(tree.includes(n)).toBe(false);
-      },
+  test.each(NODE_DATA)("all values in tree: includes(%i) => true", (n) => {
+    expect(tree.includes(n)).toBe(true);
+  });
+
+  test.each([-1, 0, 100])("values not in tree: includes(%i) => false", (n) => {
+    expect(tree.includes(n)).toBe(false);
+  });
+});
+
+describe("insert", () => {
+  beforeEach(() => {
+    tree = new Tree(NODE_DATA);
+  });
+
+  test("can insert new smallest value", () => {
+    tree.insert(0);
+    expect(tree.includes(0)).toBe(true);
+    expect(tree.isBalanced()).toBe(true);
+    expect(inorderValues(tree)).toEqual(
+      [0].concat([...new Set(NODE_DATA.toSorted())]),
     );
   });
 
-  describe("insert", () => {
-    test("can insert new smallest value", () => {
-      tree.insert(0);
-      expect(tree.includes(0)).toBe(true);
-      expect(tree.isBalanced()).toBe(true);
-      expect(inorderValues(tree)).toEqual(
-        [0].concat([...new Set(NODE_DATA.toSorted())]),
-      );
-    });
+  test("can insert new largest value", () => {
+    tree.insert(10);
+    expect(tree.includes(10)).toBe(true);
+    expect(tree.isBalanced()).toBe(true);
+    expect(inorderValues(tree)).toEqual(
+      [...new Set(NODE_DATA.toSorted())].concat(10),
+    );
+  });
 
-    test("can insert new largest value", () => {
-      tree.insert(10);
-      expect(tree.includes(10)).toBe(true);
-      expect(tree.isBalanced()).toBe(true);
-      expect(inorderValues(tree)).toEqual(
-        [...new Set(NODE_DATA.toSorted())].concat(10),
-      );
-    });
-
-    test("cannot insert duplicates", () => {
-      tree.insert(1);
-      tree.insert(1);
-      tree.insert(1);
-      expect(inorderValues(tree)).toEqual([...new Set(NODE_DATA.toSorted())]);
-    });
+  test("cannot insert duplicates", () => {
+    tree.insert(1);
+    tree.insert(1);
+    tree.insert(1);
+    expect(inorderValues(tree)).toEqual([...new Set(NODE_DATA.toSorted())]);
   });
 });
 
