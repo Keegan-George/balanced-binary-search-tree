@@ -133,7 +133,7 @@ describe("delete", () => {
 
     let values = [];
     tree.inOrderForEach(tree.root, (n) => values.push(n));
-    expect(values).toEqual([1, 2, 3, 5, 6, 7]);
+    expect(inorderValues(tree)).toEqual([1, 2, 3, 5, 6, 7]);
   });
 
   test("delete missing value does nothing", () => {
