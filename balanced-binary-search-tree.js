@@ -56,11 +56,11 @@ class Tree {
   }
 
   insert(value) {
-    let current = this.root;
-
-    if (current.data === value) {
+    if (this.includes(value)) {
       return;
     }
+
+    let current = this.root;
 
     while (current) {
       if (value < current.data) {
