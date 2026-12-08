@@ -15,12 +15,12 @@ class Tree {
       return null;
     }
     const mid = Math.floor((start + end) / 2);
-    const root = new Node(arr[mid]);
+    const node = new Node(arr[mid]);
 
-    root.left = this.#createBST(arr, start, mid - 1);
-    root.right = this.#createBST(arr, mid + 1, end);
+    node.left = this.#createBST(arr, start, mid - 1);
+    node.right = this.#createBST(arr, mid + 1, end);
 
-    return root;
+    return node;
   }
 
   #getNode(value) {
