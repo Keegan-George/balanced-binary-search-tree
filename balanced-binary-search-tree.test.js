@@ -1,4 +1,3 @@
-import { randomIntsArray } from "./helper-function.js";
 import { Tree } from "./balanced-binary-search-tree";
 import { test, expect, describe, beforeEach } from "@jest/globals";
 
