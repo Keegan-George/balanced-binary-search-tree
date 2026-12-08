@@ -94,12 +94,20 @@ class Tree {
         this.root = this.root.left;
       } else {
         let current = this.root;
+        current = current.left;
         while (current.right) {
           current = current.right;
         }
-        current.right = current.left ? current.left : current.right;
-        current.left = this.root.left;
-        this.root = current;
+
+        const temp = current;
+        this.deleteItem(current.data);
+        temp.left = this.root.left;
+        temp.right = this.root.right;
+        this.root = temp;
+
+        // current.right = current.left ? current.left : current.right;
+        // current.left = this.root.left;
+        // this.root = current;
       }
       return;
     }
@@ -294,13 +302,5 @@ class Node {
     this.right = null;
   }
 }
-
-const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
-tree.deleteItem(4);
-
-let values = [];
-tree.inOrderForEach(tree.root, (n) => values.push(n));
-
-const yes = "yes";
 
 export { Tree };
