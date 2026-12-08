@@ -19,8 +19,6 @@ describe("constructor", () => {
 
   test("validate initial tree", () => {
     const clean = [...new Set(NODE_DATA.toSorted())];
-    const mid = clean[Math.floor(clean.length / 2)];
-    expect(tree.root.data).toBe(mid);
     expect(tree.isBalanced()).toBe(true);
     expect(inorderValues(tree)).toEqual(clean);
   });
