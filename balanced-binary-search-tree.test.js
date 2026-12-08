@@ -103,6 +103,11 @@ describe("height and depth", () => {
     expect(tree.depth(99)).toBeUndefined();
   });
 
+  test("depth in empty tree is undefined", () => {
+    const tree = new Tree([]);
+    expect(tree.depth(1)).toBeUndefined();
+  });
+
   test("leaf node has height 0", () => {
     expect(tree.height(1)).toBe(0);
     expect(tree.height(3)).toBe(0);
@@ -114,6 +119,11 @@ describe("height and depth", () => {
 
   test("height returns undefined for missing node", () => {
     expect(tree.height(99)).toBeUndefined();
+  });
+
+  test("height of empty tree is undefined", () => {
+    const tree = new Tree([]);
+    expect(tree.height(1)).toBeUndefined();
   });
 });
 
