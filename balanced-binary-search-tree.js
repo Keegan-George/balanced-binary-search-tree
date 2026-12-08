@@ -58,6 +58,7 @@ class Tree {
   insert(value) {
     if (!this.root) {
       this.root = new Node(value);
+      return;
     }
 
     if (this.includes(value)) {
