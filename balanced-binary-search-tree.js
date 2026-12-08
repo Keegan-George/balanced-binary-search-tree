@@ -5,9 +5,9 @@ class Tree {
 
   #buildTree(arr) {
     const sorted = [...arr].sort((a, b) => a - b); // to not modify the original array
-    const normalized = [...new Set(sorted)];
+    const unique = [...new Set(sorted)];
 
-    return this.#createBST(normalized, 0, normalized.length - 1);
+    return this.#createBST(unique, 0, unique.length - 1);
   }
 
   #createBST(arr, start, end) {
