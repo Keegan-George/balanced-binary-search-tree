@@ -10,6 +10,7 @@ function inorderValues(tree) {
 let tree;
 
 const NODE_DATA = [2, 1, 3, 5, 2, 4, 7, 1, 6];
+const CLEAN_NODE_DATA = [...new Set(NODE_DATA.toSorted())];
 
 describe("constructor", () => {
   beforeEach(() => {
@@ -17,9 +18,8 @@ describe("constructor", () => {
   });
 
   test("validate initial tree", () => {
-    const clean = [...new Set(NODE_DATA.toSorted())];
     expect(tree.isBalanced()).toBe(true);
-    expect(inorderValues(tree)).toEqual(clean);
+    expect(inorderValues(tree)).toEqual(CLEAN_NODE_DATA);
   });
 
   test("can create empty tree", () => {
@@ -57,25 +57,21 @@ describe("insert", () => {
     tree.insert(0);
     expect(tree.includes(0)).toBe(true);
     expect(tree.isBalanced()).toBe(true);
-    expect(inorderValues(tree)).toEqual(
-      [0].concat([...new Set(NODE_DATA.toSorted())]),
-    );
+    expect(inorderValues(tree)).toEqual([0, ...CLEAN_NODE_DATA]);
   });
 
   test("can insert new largest value", () => {
     tree.insert(10);
     expect(tree.includes(10)).toBe(true);
     expect(tree.isBalanced()).toBe(true);
-    expect(inorderValues(tree)).toEqual(
-      [...new Set(NODE_DATA.toSorted())].concat(10),
-    );
+    expect(inorderValues(tree)).toEqual([...CLEAN_NODE_DATA, 10]);
   });
 
   test("cannot insert duplicates", () => {
     tree.insert(1);
     tree.insert(1);
     tree.insert(1);
-    expect(inorderValues(tree)).toEqual([...new Set(NODE_DATA.toSorted())]);
+    expect(inorderValues(tree)).toEqual(CLEAN_NODE_DATA);
   });
 
   test("can insert into empty tree", () => {
