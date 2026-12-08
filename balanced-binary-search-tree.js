@@ -52,7 +52,7 @@ class Tree {
   }
 
   includes(value) {
-    return this.#getNode(value) ? true : false;
+    return this.#getNode(value) !== null;
   }
 
   insert(value) {
