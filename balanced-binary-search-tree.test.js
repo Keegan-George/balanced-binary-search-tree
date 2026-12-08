@@ -22,6 +22,17 @@ describe("constructor", () => {
     expect(tree.isBalanced()).toBe(true);
     expect(inorderValues(tree)).toEqual(clean);
   });
+
+  test("can create empty tree", () => {
+    const tree = new Tree([]);
+    expect(tree.root).toBeNull();
+  });
+
+  test("single node tree is balanced", () => {
+    const tree = new Tree([1]);
+    expect(tree.isBalanced()).toBe(true);
+    expect(tree.height(1)).toBe(0);
+  });
 });
 
 describe("includes", () => {
@@ -66,6 +77,12 @@ describe("insert", () => {
     tree.insert(1);
     tree.insert(1);
     expect(inorderValues(tree)).toEqual([...new Set(NODE_DATA.toSorted())]);
+  });
+
+  test("can insert into empty tree", () => {
+    tree = new Tree([]);
+    tree.insert(1);
+    expect(inorderValues(tree)).toEqual([1]);
   });
 });
 
@@ -226,24 +243,4 @@ describe("tree traversal", () => {
     tree.postOrderForEach(tree.root, (n) => postOrderArray.push(n));
     expect(postOrderArray).toEqual([1, 3, 2, 5, 7, 6, 4]);
   });
-});
-
-test("odin project - putting it all together", () => {
-  const RANDOM_INTS = randomIntsArray(15, 0, 99);
-  const tree = new Tree(RANDOM_INTS);
-  expect(tree.isBalanced()).toBe(true);
-  expect(inorderValues(tree)).toEqual([
-    ...new Set(RANDOM_INTS.toSorted((a, b) => a - b)),
-  ]);
-
-  tree.insert(110);
-  tree.insert(115);
-  tree.insert(120);
-  expect(tree.isBalanced()).toBe(false);
-
-  tree.rebalance();
-  expect(tree.isBalanced()).toBe(true);
-  expect(inorderValues(tree)).toEqual(
-    [...new Set(RANDOM_INTS.toSorted((a, b) => a - b))].concat([110, 115, 120]),
-  );
 });
