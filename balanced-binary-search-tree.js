@@ -56,6 +56,10 @@ class Tree {
   }
 
   insert(value) {
+    if (!this.root) {
+      this.root = new Node(value);
+    }
+
     if (this.includes(value)) {
       return;
     }
@@ -104,10 +108,6 @@ class Tree {
         temp.left = this.root.left;
         temp.right = this.root.right;
         this.root = temp;
-
-        // current.right = current.left ? current.left : current.right;
-        // current.left = this.root.left;
-        // this.root = current;
       }
       return;
     }
@@ -302,5 +302,11 @@ class Node {
     this.right = null;
   }
 }
+
+let tree = new Tree([]);
+tree.insert(1);
+const values = [];
+tree.inOrderForEach(tree.root, (n) => values.push(n));
+const stop = "stop";
 
 export { Tree };
