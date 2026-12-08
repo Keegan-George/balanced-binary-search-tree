@@ -61,13 +61,12 @@ class Tree {
       return;
     }
 
-    if (this.includes(value)) {
-      return;
-    }
-
     let current = this.root;
 
     while (current) {
+      if (value === current.data) {
+        return;
+      }
       if (value < current.data) {
         if (!current.left) {
           current.left = new Node(value);
@@ -75,7 +74,6 @@ class Tree {
         }
         current = current.left;
       } else {
-        //value > current.data
         if (!current.right) {
           current.right = new Node(value);
           return;
