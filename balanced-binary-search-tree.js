@@ -42,7 +42,7 @@ class Tree {
   }
 
   prettyPrint(node = this.root, prefix = "", isLeft = true) {
-    if (node === null || node === undefined) {
+    if (!node) {
       return;
     }
 
