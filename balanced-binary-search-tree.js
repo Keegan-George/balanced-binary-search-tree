@@ -263,15 +263,15 @@ class Tree {
     const heightLeft = this.#balancedTreeHeight(node.left);
     const heightRight = this.#balancedTreeHeight(node.right);
 
-    //if subtree is balanced return its height
-    if (
-      heightLeft !== false &&
-      heightRight !== false &&
-      Math.abs(heightLeft - heightRight) <= 1
-    ) {
-      return Math.max(heightLeft, heightRight) + 1;
+    if (heightLeft === false || heightRight === false) {
+      return false;
     }
-    return false;
+
+    if (Math.abs(heightLeft - heightRight) > 1) {
+      return false;
+    }
+
+    return Math.max(heightLeft, heightRight) + 1;
   }
 
   rebalance() {
