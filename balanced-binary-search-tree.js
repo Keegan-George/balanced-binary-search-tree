@@ -124,8 +124,11 @@ class Tree {
       throw new Error("Valid callback function must be provided.");
     }
 
-    const queue = [];
-    queue.push(this.root);
+    if (!this.root) {
+      return;
+    }
+
+    const queue = [this.root];
 
     let current;
     while (queue.length) {
