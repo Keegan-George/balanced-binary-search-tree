@@ -103,8 +103,13 @@ class Tree {
     }
 
     //one-child checks
-    if (!node.left) return node.right;
-    if (!node.right) return node.left;
+    if (!node.left) {
+      return node.right;
+    }
+
+    if (!node.right) {
+      return node.left;
+    }
 
     //two-children
     let predecessor = node.left;
@@ -177,7 +182,7 @@ class Tree {
       throw new Error("Valid callback function must be provided.");
     }
 
-    if (node === null) {
+    if (!node) {
       return;
     }
 
@@ -190,7 +195,8 @@ class Tree {
     if (typeof callback !== "function") {
       throw new Error("Valid callback function must be provided.");
     }
-    if (node === null) {
+
+    if (!node) {
       return;
     }
 
@@ -204,7 +210,7 @@ class Tree {
       throw new Error("Valid callback function must be provided.");
     }
 
-    if (node === null) {
+    if (!node) {
       return;
     }
 
