@@ -53,8 +53,8 @@ class Tree {
   /**
    * Finds a node containing the specified value.
    *
-   **@param {number} value Value to sea*ch for.
-   * @returns {Node|null} Ma*ching node, or null if not found.
+   **@param {number} value Value to search for.
+   * @returns {Node|null} Matching node, or null if not found.
    **/
   #getNode(value) {
     let current = this.root;
@@ -77,7 +77,7 @@ class Tree {
   /**
    * Prints the tree sideways to the console.
    *
-   * @param {Node|null* [node=this.root]} Root node of the subtree to print.
+   * @param {Node|null*} [node=this.root] Root node of the subtree to print.
    * @param {string} [prefix=""] Prefix used for formatting.
    * @param {boolean} [isLeft=true] Indicates whether the current node is a left child.
    * @returns {void}
@@ -430,7 +430,7 @@ class Tree {
 }
 
 /**
- * Represents a node within a binary search tree.
+ * Represents a node in a binary search tree.
  */
 class Node {
   /**
