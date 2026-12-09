@@ -83,56 +83,38 @@ class Tree {
     }
   }
 
-  deleteItem(value, node = this.root) {
+  deleteItem(value) {
+    this.root = this.#deleteNode(value, this.root);
+  }
+
+  #deleteNode(value, node = this.root) {
     if (!node) {
       return null;
     }
 
-    if (this.root.data === value) {
-      if (!this.root.left && !this.root.right) {
-        this.root = null;
-      } else if (!this.root.left && this.root.right) {
-        this.root = this.root.right;
-      } else if (this.root.left && !this.root.right) {
-        this.root = this.root.left;
-      } else {
-        let current = this.root;
-        current = current.left;
-        while (current.right) {
-          current = current.right;
-        }
-
-        const temp = current;
-        this.deleteItem(current.data);
-        temp.left = this.root.left;
-        temp.right = this.root.right;
-        this.root = temp;
-      }
-      return;
+    if (value < node.data) {
+      node.left = this.#deleteNode(value, node.left);
+      return node;
     }
 
-    if (node.data === value) {
-      if (!node.left && !node.right) {
-        node = null;
-      } else if (!node.left && node.right) {
-        node = node.right;
-      } else if (node.left && !node.right) {
-        node = node.left;
-      } else {
-        let current = node;
-        while (current.right) {
-          current = node.right;
-        }
-        current.right = current.left ? current.left : current.right;
-        current.left = node.left;
-
-        node = current;
-      }
-    } else if (value < node.data) {
-      node.left = this.deleteItem(value, node.left);
-    } else {
-      node.right = this.deleteItem(value, node.right);
+    if (value > node.data) {
+      node.right = this.#deleteNode(value, node.right);
+      return node;
     }
+
+    //one-child checks
+    if (!node.left) return node.right;
+    if (!node.right) return node.left;
+
+    //two-children
+    let predecessor = node.left;
+
+    while (predecessor.right) {
+      predecessor = predecessor.right;
+    }
+
+    node.data = predecessor.data;
+    node.left = this.#deleteNode(predecessor.data, node.left);
 
     return node;
   }
