@@ -229,12 +229,8 @@ class Tree {
     const heightLeft = this.height(node.left?.data);
     const heightRight = this.height(node.right?.data);
 
-    return (
-      Math.max(
-        typeof heightLeft === "undefined" ? -1 : heightLeft,
-        typeof heightRight === "undefined" ? -1 : heightRight,
-      ) + 1
-    );
+    // null child has height -1 so leaf nodes have height 0
+    return Math.max(heightLeft ?? -1, heightRight ?? -1) + 1;
   }
 
   depth(value) {
