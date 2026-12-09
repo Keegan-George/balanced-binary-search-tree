@@ -275,9 +275,9 @@ class Tree {
   }
 
   rebalance() {
-    const levelOrderArray = [];
-    this.levelOrderForEach((n) => levelOrderArray.push(n));
-    this.root = this.#buildTree(levelOrderArray);
+    const values = [];
+    this.inOrderForEach(this.root, (n) => values.push(n));
+    this.root = this.#buildTree(values);
   }
 }
 
